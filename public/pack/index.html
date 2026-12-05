@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN" data-studio-light="day">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>今晚吃什么 · 开卡包</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./sakuga.css" />
+  </head>
+  <body>
+    <h1 class="sr-only">今晚吃什么 · 开卡包</h1>
+
+    <!-- 工具按钮：由宿主页面接管，这里只保留节点供引擎查询 -->
+    <header class="top-bar" aria-hidden="true">
+      <div class="utility-cluster">
+        <button class="util-btn mode-btn" id="themeModeBtn" type="button" tabindex="-1">
+          <span id="themeModeLabel">暗房聚光</span>
+        </button>
+        <button class="util-btn mute-btn" id="muteBtn" type="button" aria-pressed="false" tabindex="-1">
+          音效
+        </button>
+      </div>
+    </header>
+
+    <!-- 高罕出货横幅 -->
+    <div class="pull-banner" id="pullBanner" aria-live="polite" hidden>
+      <span class="banner-kicker" id="bannerKicker">DINNER WHEEL</span>
+      <strong class="banner-title" id="bannerTitle">隐藏款出现</strong>
+    </div>
+
+    <!-- 三维舞台 -->
+    <main class="stage" id="stage">
+      <div class="stage-backdrop" aria-hidden="true"></div>
+      <i class="stage-spotlight" aria-hidden="true"></i>
+      <i class="stage-grain" aria-hidden="true"></i>
+      <i class="pack-aura" id="packAura" aria-hidden="true"></i>
+      <i class="ground-shadow" id="groundShadow" aria-hidden="true"></i>
+
+      <div class="scene" id="scene">
+        <!-- 袋口内侧彩虹光流层 -->
+        <div class="jet-anchor" id="jetAnchor" aria-hidden="true">
+          <svg class="light-jet" id="lightJet" viewBox="0 0 100 76"></svg>
+        </div>
+
+        <!-- 立体镀铝复合膜补充包 -->
+        <div class="pack" id="pack">
+          <div class="pouch-face front" aria-hidden="true">
+            <span class="tear-label" id="tearLabel">◀ 撕开封条 ⟶</span>
+            <i class="tear-guide"></i>
+            <span class="lip-shadow"><i class="foil-lip" id="bodyLip"></i></span>
+
+            <div class="pouch-foil-frame">
+              <div class="pouch-header">
+                <b class="brand-mark" id="brandLogo">开饭</b>
+                <span class="edition-tag" id="editionTag">LAVENDER · LAV-01</span>
+              </div>
+              <i class="pouch-halo-ring"></i>
+            </div>
+
+            <div class="mascot-slot" id="mascotSlot"></div>
+
+            <div class="pouch-footer">
+              <div class="pouch-foot-row">
+                <span class="pack-foot left" id="footLeft">今晚吃什么 // 转盘</span>
+                <span class="pack-foot right" id="footRight">1 CARD INSIDE</span>
+              </div>
+              <span class="pack-micro-spec" id="microSpec">SAKUGA EDITION · 全息典藏</span>
+            </div>
+          </div>
+
+          <div class="pouch-face back" aria-hidden="true">
+            <i class="back-fin"></i>
+            <div class="back-print-box">
+              <b class="brand-mark back-mark" id="backLogo">开饭</b>
+              <p class="back-blurb" id="backBlurb">今晚吃什么<br />一包一张</p>
+              <span class="back-spec" id="backSpec">DINNER WHEEL · PACK 01</span>
+            </div>
+            <i class="back-barcode"></i>
+          </div>
+
+          <!-- 12 段可弯曲撕条容器 -->
+          <div class="tear-flap" id="tearFlap" aria-hidden="true"></div>
+
+          <!-- 扩大热区的交互抓取按钮 -->
+          <button
+            class="grab-zone"
+            id="grabZone"
+            type="button"
+            aria-label="卡包里有 1 张选项卡。按住顶部封条横向拖动撕开，或直接点击拆包。"
+          ></button>
+        </div>
+      </div>
+
+      <!-- 纸屑、撕口火花与翻牌冲击波画布 -->
+      <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+    </main>
+
+    <!-- 底部手势提示；控制台节点保留给引擎查询，实际按钮由宿主页面渲染 -->
+    <div class="bottom-chrome">
+      <p class="gesture-hint" id="gestureHint">按住封条横向拖动撕开，或直接点击拆包</p>
+
+      <footer class="console-dock" id="controlConsole" aria-hidden="true">
+        <button class="console-item binder-trigger" id="binderBtn" type="button" tabindex="-1">
+          <span class="console-meta">
+            <span class="console-kicker">典藏册</span>
+            <strong class="console-val" id="binderCount">0 / 1</strong>
+          </span>
+          <i class="binder-bar" aria-hidden="true"><i id="binderFill"></i></i>
+        </button>
+
+        <i class="console-sep" aria-hidden="true"></i>
+
+        <div class="console-item pity-meter" id="pityBadge" aria-live="polite">
+          <span class="pity-pips" aria-hidden="true">
+            <i class="pity-pip active"></i>
+          </span>
+          <span class="console-meta">
+            <span class="console-kicker">高罕保底</span>
+            <strong class="console-val" id="pityText">本包必出</strong>
+          </span>
+        </div>
+
+        <i class="console-sep" aria-hidden="true"></i>
+
+        <div class="console-actions" id="actionDock">
+          <button class="dock-btn secondary" id="shakeBtn" type="button" tabindex="-1">摇包验包</button>
+          <button class="dock-btn primary" id="flipAllBtn" type="button" tabindex="-1" hidden>一键翻开</button>
+          <button class="dock-btn primary" id="againBtn" type="button" tabindex="-1" hidden>再来一包</button>
+        </div>
+
+        <i class="console-sep" aria-hidden="true"></i>
+
+        <button class="console-item luck-switch" id="luckBtn" type="button" tabindex="-1" aria-pressed="false">
+          <i class="luck-led" aria-hidden="true"></i>
+          <span class="console-meta">
+            <span class="console-kicker">全闪测试</span>
+            <strong class="console-val" id="luckLabel">欧皇待命</strong>
+          </span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- 图鉴节点保留给引擎查询，实际不展示 -->
+    <div class="binder-modal" id="binderModal" hidden aria-hidden="true">
+      <div class="binder-backdrop" id="binderBackdrop"></div>
+      <section class="binder-sheet">
+        <header class="binder-head">
+          <div>
+            <p class="binder-sub" id="binderStatsText">已拆 0 包 · 累计收录 0 张</p>
+            <h2 class="binder-title" id="binderTitle">今晚吃什么 · 典藏卡册</h2>
+          </div>
+          <div class="binder-actions">
+            <button class="binder-reset" id="resetBinderBtn" type="button" tabindex="-1">重置存档</button>
+            <button class="binder-close" id="closeBinderBtn" type="button" tabindex="-1">关闭</button>
+          </div>
+        </header>
+        <div class="binder-grid" id="binderGrid"></div>
+      </section>
+    </div>
+
+    <p class="sr-only" id="liveStatus" aria-live="polite"></p>
+
+    <script type="module" src="./main.js"></script>
+    <script type="module" src="./bridge.js"></script>
+  </body>
+</html>

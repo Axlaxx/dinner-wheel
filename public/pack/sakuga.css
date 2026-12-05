@@ -1,0 +1,215 @@
+/* Sakuga 皮肤：白纸、墨线、薰衣草与粉色点缀 */
+:root {
+  --font-ui: "Inter", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Avenir Next", "Nunito", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --holo-rainbow: repeating-linear-gradient(
+    112deg,
+    #ff5fa8 0%,
+    #ffd166 5%,
+    #7ad7c4 10%,
+    #8f8df7 15%,
+    #ffc0de 20%,
+    #ff5fa8 25%
+  );
+  /* 内嵌在页面里时，卡包可以比全屏演示更大一点 */
+  --pack-h: min(360px, 62svh, 92vw);
+  --smkt-green: #8f8df7;
+  --smkt-green-hover: #7c79f0;
+  --smkt-green-luminous: #ff5fa8;
+  --focus-ring: #ff5fa8;
+}
+
+html[data-studio-light="day"] {
+  --stage-bg: #ffffff;
+  --stage-vignette-bg:
+    radial-gradient(62% 52% at 50% 48%, transparent 32%, rgba(244, 243, 252, 0.72) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, transparent 22%, transparent 76%, rgba(244, 243, 252, 0.7) 100%);
+  --spotlight-bg:
+    radial-gradient(56% 40% at 50% 24%, rgba(255, 255, 255, 0.85), transparent 76%),
+    radial-gradient(46% 36% at 50% 46%, rgba(184, 179, 255, 0.22), transparent 76%);
+  --ground-shadow-bg:
+    radial-gradient(closest-side, rgba(29, 26, 74, 0.28), rgba(29, 26, 74, 0.08) 58%, transparent);
+  --grain-opacity: 0.02;
+  --chrome-surface: rgba(255, 255, 255, 0.88);
+  --chrome-border: #dcdaf0;
+  --chrome-specular: #ffffff;
+  --chrome-sep: #e9e6f7;
+  --chrome-ink: #1d1a4a;
+  --chrome-muted: #8580b0;
+  --chrome-hover: #f4f3fc;
+  --chrome-shadow:
+    0 14px 32px -12px rgba(29, 26, 74, 0.18),
+    0 2px 8px rgba(29, 26, 74, 0.06),
+    inset 0 1px 0 #ffffff;
+  --cta-primary-bg: linear-gradient(180deg, #ff72b4 0%, #ff5fa8 100%);
+  --cta-primary-ink: #ffffff;
+  --cta-primary-border: rgba(255, 255, 255, 0.55);
+  --cta-secondary-bg: #f4f3fc;
+  --cta-secondary-ink: #1d1a4a;
+  --cta-secondary-border: #dcdaf0;
+}
+
+html[data-studio-light="dark"] {
+  --stage-bg: #1d1a4a;
+  --stage-vignette-bg:
+    radial-gradient(62% 52% at 50% 48%, transparent 30%, rgba(9, 7, 30, 0.72) 100%),
+    linear-gradient(180deg, rgba(9, 7, 30, 0.6) 0%, transparent 22%, transparent 74%, rgba(9, 7, 30, 0.8) 100%);
+  --spotlight-bg:
+    conic-gradient(
+      from 162deg at 50% -16%,
+      transparent 0deg,
+      rgba(143, 141, 247, 0.1) 13deg,
+      rgba(255, 255, 255, 0.12) 19deg,
+      rgba(255, 95, 168, 0.08) 25deg,
+      transparent 38deg
+    ),
+    radial-gradient(46% 36% at 50% 42%, rgba(184, 179, 255, 0.14), transparent 76%);
+  --ground-shadow-bg:
+    radial-gradient(closest-side, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.24) 56%, transparent);
+  --grain-opacity: 0.026;
+  --chrome-surface: rgba(37, 32, 82, 0.82);
+  --chrome-border: rgba(184, 179, 255, 0.22);
+  --chrome-sep: rgba(184, 179, 255, 0.16);
+  --chrome-ink: #f4f3fc;
+  --chrome-muted: #b8b3ff;
+  --chrome-hover: rgba(255, 255, 255, 0.06);
+  --chrome-shadow:
+    0 20px 44px -12px rgba(0, 0, 0, 0.6),
+    0 4px 12px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --cta-primary-bg: linear-gradient(180deg, #ff5fa8 0%, #e94b93 100%);
+  --cta-primary-ink: #ffffff;
+  --cta-primary-border: rgba(255, 255, 255, 0.24);
+  --cta-secondary-bg: rgba(255, 255, 255, 0.08);
+  --cta-secondary-ink: #f4f3fc;
+  --cta-secondary-border: rgba(255, 255, 255, 0.15);
+}
+
+body {
+  font-family: var(--font-ui);
+  font-weight: 500;
+}
+
+/* 舞台只保留颜色与光斑，不再使用摄影底图 */
+.stage-backdrop {
+  display: none;
+}
+
+/* 顶部工具栏、控制台、图鉴都由宿主页面接管 */
+.top-bar,
+.console-dock,
+.binder-modal {
+  display: none !important;
+}
+
+/* 卡包正面的食物图案 */
+.pack-glyph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: calc(var(--pack-w) * 0.38);
+  line-height: 1;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.22));
+  user-select: none;
+}
+
+/* 卡面正中的食物图案 */
+.food-glyph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: calc(var(--card-w) * 0.4);
+  line-height: 1;
+  filter: drop-shadow(0 12px 18px rgba(29, 26, 74, 0.32));
+  user-select: none;
+}
+
+/* 卡面文字使用项目字体，长选项自动省略 */
+.card-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  min-width: 0;
+  max-width: 62%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-tag {
+  font-family: var(--font-ui);
+  max-width: 34%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-trait {
+  font-family: var(--font-ui);
+  font-size: 4.1cqw;
+  line-height: 1.55;
+  opacity: 0.8;
+  padding-bottom: 0.08em;
+}
+
+/* 铭牌三行按内容高度排布，避免被 flex 压扁后裁掉文字 */
+.card-head-row,
+.card-trait,
+.card-foot-row {
+  flex: 0 0 auto;
+}
+
+.card-foot-row,
+.card-serial,
+.card-rarity {
+  font-family: var(--font-ui);
+}
+
+/* 卡背文案换成餐桌主题 */
+.card-back-top,
+.card-back-sub {
+  font-family: var(--font-ui);
+}
+
+/* 稀有度横幅：墨线 + 粉色点缀 */
+.pull-banner {
+  background: #1d1a4a;
+  border: 2.5px solid #ff5fa8;
+  color: #ffffff;
+  border-radius: 999px;
+  box-shadow:
+    0 14px 30px -10px rgba(29, 26, 74, 0.45),
+    0 0 26px -8px rgba(255, 95, 168, 0.5);
+}
+
+.banner-kicker {
+  color: #ffc0de;
+  font-family: var(--font-ui);
+  letter-spacing: 0.2em;
+}
+
+.banner-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+}
+
+.gesture-hint {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow: none;
+}
+
+/* 减少动态偏好下保留静态舞台 */
+@media (prefers-reduced-motion: reduce) {
+  .pack-glyph,
+  .food-glyph {
+    filter: none;
+  }
+}
